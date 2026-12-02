@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "dependency_review": "pass",
+      "credential_isolation": "pass",
+      "scoped_authorization": "pass",
+      "execution_isolation": "pass",
+      "egress_restriction": "pass",
+      "compute_budget": "pass",
+      "persistence_review": "pass",
+      "revocation_ready": "pass",
+      "containment_test": "pass"
+    }
+  ]
+}
