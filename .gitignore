@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .env
 .env.*
+scope.json
+census-report.json
