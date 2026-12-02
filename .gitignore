@@ -5,3 +5,5 @@ __pycache__/
 .env.*
 scope.json
 census-report.json
+expected-scope.json
+ledger-*.json

@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.2 — commit-pinned source census (prototype).**
+**R0.3 — reconciled security evidence ledger (prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -16,6 +16,10 @@ The CLI evaluates explicitly supplied control metadata only. It does not discove
 ## Source census
 
 Run `python -m keyshield.census scope.json` against explicitly authorized local clones. See [source census instructions](docs/SOURCE_CENSUS.md) for input, advisory snapshot, limitations and coverage semantics. No match is not a security attestation.
+
+## Evidence ledger
+
+Use `python -m keyshield.ledger` to reconcile census results with a pinned expected scope and maintain a hash chain. See [evidence ledger](docs/EVIDENCE_LEDGER.md). An external trusted anchor is required to detect whole-history rewrites; hashes alone do not prove authenticity.
 
 ## Roadmap
 
