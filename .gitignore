@@ -7,3 +7,7 @@ scope.json
 census-report.json
 expected-scope.json
 ledger-*.json
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
