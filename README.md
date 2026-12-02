@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.8 — controlled containment exercises (prototype).**
+**R0.9 — checkpoint and operational readiness (reference prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -40,6 +40,10 @@ The versioned synthetic dispatcher composes scoped capabilities, durable budget 
 ## Containment exercises
 
 Run the local process-crash and concurrent admission witnesses described in [BREAK THE SHIELD](docs/CONTAINMENT_EXERCISES.md). A negative witness explicitly demonstrates that stale database rollback remains unprotected. Passing tests do not establish production security.
+
+## Operational readiness
+
+The anchored gate checks a separately supplied checkpoint before every transaction. See [operational readiness](docs/OPERATIONAL_READINESS.md) for split-commit recovery and external trust requirements. Run `python -m keyshield.readiness` (intentionally exits 1). Production clearance is blocked.
 
 ## Roadmap
 
