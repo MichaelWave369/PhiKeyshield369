@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.1 — defensive policy baseline (prototype).**
+**R0.2 — commit-pinned source census (prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -12,6 +12,10 @@ Requires Python 3.10+; no third-party runtime dependencies.
     python -m keyshield examples/synthetic-inventory.json
 
 The CLI evaluates explicitly supplied control metadata only. It does not discover hosts, read environment variables, access vaults, inspect actual credentials, contact providers, or modify resources. Reports contain only control identifiers and fixed reason codes. Exit 0 means all supplied records meet this limited policy; exit 1 means a control failed or is unknown; exit 2 means invalid input. It is not an attestation of real deployment security.
+
+## Source census
+
+Run `python -m keyshield.census scope.json` against explicitly authorized local clones. See [source census instructions](docs/SOURCE_CENSUS.md) for input, advisory snapshot, limitations and coverage semantics. No match is not a security attestation.
 
 ## Roadmap
 
