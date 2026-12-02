@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.3 — reconciled security evidence ledger (prototype).**
+**R0.4 — scoped capability broker (prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -20,6 +20,10 @@ Run `python -m keyshield.census scope.json` against explicitly authorized local 
 ## Evidence ledger
 
 Use `python -m keyshield.ledger` to reconcile census results with a pinned expected scope and maintain a hash chain. See [evidence ledger](docs/EVIDENCE_LEDGER.md). An external trusted anchor is required to detect whole-history rewrites; hashes alone do not prove authenticity.
+
+## Capability broker
+
+The in-process default-deny broker issues short-lived, exact-scope capabilities, supports revocation, and never stores provider credentials. See [credential broker](docs/CREDENTIAL_BROKER.md) for its trusted-host assumptions and limitations.
 
 ## Roadmap
 
