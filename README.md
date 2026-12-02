@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.7 — versioned synthetic integration (prototype).**
+**R0.8 — controlled containment exercises (prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -36,6 +36,10 @@ The SQLite-backed durable gate persists quarantine, budget holds, settlement and
 ## Integration contract
 
 The versioned synthetic dispatcher composes scoped capabilities, durable budget admission and an exact route allowlist. See [integration v1](docs/INTEGRATION_V1.md). No network transport or external project integration is active.
+
+## Containment exercises
+
+Run the local process-crash and concurrent admission witnesses described in [BREAK THE SHIELD](docs/CONTAINMENT_EXERCISES.md). A negative witness explicitly demonstrates that stale database rollback remains unprotected. Passing tests do not establish production security.
 
 ## Roadmap
 
