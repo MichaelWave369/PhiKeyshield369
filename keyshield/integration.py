@@ -5,6 +5,7 @@ from types import MappingProxyType
 from .broker import Scope, Denied, label, require
 from .budget import units
 from .durable import DurableGate
+from .checkpoint import AnchoredGate
 
 COMPONENTS = frozenset(('phios', 'phigenesis', 'agentora', 'phidote', 'anc',
                         'parallax-watchtower', 'phimemory9', 'phikernel', 'city369'))
@@ -80,7 +81,7 @@ class Dispatcher:
     """
 
     def __init__(self, gate, routes, adapter):
-        require(type(gate) is DurableGate and type(adapter) is SyntheticAdapter)
+        require(type(gate) in (DurableGate, AnchoredGate) and type(adapter) is SyntheticAdapter)
         require(type(routes) in (list, tuple) and 1 <= len(routes) <= 10000)
         mapping = {}
         scopes = set()
