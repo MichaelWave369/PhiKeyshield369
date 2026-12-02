@@ -1,6 +1,6 @@
 # PhiKeyshield369
 
-**R0.6 — durable containment (prototype).**
+**R0.7 — versioned synthetic integration (prototype).**
 
 PhiKeyshield369 coordinates credential-exposure prevention and containment across the PHI369 ecosystem. A compromised workload must not automatically become a compromised ecosystem.
 
@@ -32,6 +32,10 @@ The trusted-host budget gate reserves integer units against principal and global
 ## Durable containment
 
 The SQLite-backed durable gate persists quarantine, budget holds, settlement and dispatch state across reopen. See [durable containment](docs/DURABLE_CONTAINMENT.md) for explicit initialization and recovery boundaries. No automatic replay or production provider enforcement.
+
+## Integration contract
+
+The versioned synthetic dispatcher composes scoped capabilities, durable budget admission and an exact route allowlist. See [integration v1](docs/INTEGRATION_V1.md). No network transport or external project integration is active.
 
 ## Roadmap
 
