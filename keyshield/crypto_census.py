@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .census import ID, SHA, LIMIT, decode, git
+from . import crypto_lock_evidence
 
 # Fixed vocabulary only. Lexical hits are leads, not resolved dependencies.
 TOKENS = {
@@ -51,7 +52,7 @@ def classify(raw):
     return {group: int(bool(pattern.search(raw))) for group, pattern in PATTERNS.items()}
 
 
-def scan(root, commit):
+def scan(root, commit, structured=False):
     if not SHA.fullmatch(commit) or git(root, 'cat-file', '-t', commit).strip() != b'commit':
         raise ValueError('not a pinned commit')
     tree = git(root, 'ls-tree', '-r', '-z', '--full-tree', commit)
@@ -62,6 +63,7 @@ def scan(root, commit):
                   errors=0, submodules=0, trust_path_hints=0)
     hits = dict.fromkeys(TOKENS, 0)
     total = 0
+    structured_files = []
     for row in rows:
         if not row:
             continue
@@ -101,17 +103,29 @@ def scan(root, commit):
             counts['errors'] += 1
             continue
         counts['inspected'] += 1
+        if structured:
+            try:
+                evidence = crypto_lock_evidence.inspect(name, raw)
+            except (ValueError, TypeError, RecursionError):
+                evidence = {'format': crypto_lock_evidence.FORMATS.get(name, 'unsupported'),
+                            'status': 'invalid'}
+            structured_files.append({'blob': blob, **evidence})
         for group, hit in found.items():
             hits[group] += hit
     partial = bool(counts['skipped'] or counts['errors'] or counts['submodules'])
-    return {'status': 'leads_found' if any(hits.values()) or counts['trust_path_hints']
+    result = {'status': 'leads_found' if any(hits.values()) or counts['trust_path_hints']
             else 'no_lexical_leads' if counts['inspected'] else 'no_metadata_evidence',
             'metadata_coverage': 'partial' if partial else 'bounded',
             'counts': counts, 'file_hits': hits, 'algorithm_usage': 'unknown',
             'deployment': 'unknown'}
+    if structured:
+        result['structured_files'] = structured_files
+        result['structured_coverage'] = ('partial' if partial or not structured_files or any(
+            x['status'] != 'parsed' for x in structured_files) else 'bounded')
+    return result
 
 
-def census(scope):
+def census(scope, structured=False):
     if (type(scope) is not dict or set(scope) != {'schema', 'repositories'}
             or type(scope['schema']) is not int or scope['schema'] != 1):
         raise ValueError('invalid scope')
@@ -132,12 +146,16 @@ def census(scope):
             root = Path(repo['path'])
             if not root.is_absolute() or not root.is_dir():
                 raise ValueError('invalid clone')
-            result = scan(root, repo['commit'])
+            result = scan(root, repo['commit'], structured=structured)
         except (ValueError, TypeError, OSError, subprocess.SubprocessError):
             result = {'status': 'unavailable', 'metadata_coverage': 'unknown',
                       'algorithm_usage': 'unknown', 'deployment': 'unknown'}
+        if structured and result['status'] == 'unavailable':
+            result['structured_coverage'] = 'unknown'
+            result['structured_files'] = []
         records.append({'id': repo['id'], 'commit': repo['commit'], **result})
-    return {'schema': 1, 'assessment': 'crypto_metadata_reconnaissance',
+    return {'schema': 1, 'assessment': ('crypto_structured_reconnaissance' if structured
+                           else 'crypto_metadata_reconnaissance'),
             'scope_count': len(repos), 'inspected_count': sum(
                 r['status'] != 'unavailable' for r in records),
             'records': records, 'deployment_clearance': False,
@@ -147,13 +165,14 @@ def census(scope):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('scope')
+    parser.add_argument('--structured', action='store_true', help='include lockfile evidence')
     args = parser.parse_args()
     try:
         with open(args.scope, 'rb') as source:
             raw = source.read(LIMIT + 1)
         if len(raw) > LIMIT:
             raise ValueError('scope limit')
-        report = census(decode(raw))
+        report = census(decode(raw), structured=args.structured)
     except (ValueError, TypeError, RecursionError, OSError):
         print('invalid scope', file=sys.stderr)
         return 2
